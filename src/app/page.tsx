@@ -153,11 +153,14 @@ export default function Dashboard() {
     if (!isGestacaoAtiva(gestante.dum)) return false
 
     const term = searchTerm.trim().toLowerCase()
+    const termDigits = term.replace(/\D/g, "")
 
     const matchesSearch =
       term.length === 0 ||
       gestante.nome.toLowerCase().includes(term) ||
-      (gestante.cartaoSus && gestante.cartaoSus.toLowerCase().includes(term))
+      (gestante.cartaoSus &&
+        (gestante.cartaoSus.toLowerCase().includes(term) ||
+          (termDigits.length > 0 && gestante.cartaoSus.includes(termDigits))))
 
     const matchesRisco =
       riskFilter === "all" ||
@@ -485,7 +488,7 @@ export default function Dashboard() {
             <div className="flex flex-col gap-2 md:flex-row md:items-center">
               <div className="flex-1 md:w-64">
                 <Input
-                  placeholder="Buscar por nome ou cartão do SUS"
+                  placeholder="Buscar por nome, CNS ou CPF"
                   value={searchTerm}
                   onChange={(e) => {
                     setSearchTerm(e.target.value)

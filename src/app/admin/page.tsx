@@ -245,7 +245,7 @@ export default function AdminPage() {
 
     const headers = [
       "Nome",
-      "Cartão SUS",
+      "CNS / CPF",
       "Data de Nascimento",
       "Idade",
       "UBS",
@@ -399,7 +399,7 @@ export default function AdminPage() {
       head: [
         [
           "Nome",
-          "Cartão SUS",
+          "CNS / CPF",
           "Nascimento",
           "Idade",
           "UBS",
@@ -1114,7 +1114,7 @@ export default function AdminPage() {
                   <thead>
                     <tr className="border-b bg-gray-50 dark:bg-secondary/60">
                       <th className="text-left p-2 font-semibold text-sm sticky left-0 bg-gray-50 dark:bg-secondary z-10">Nome</th>
-                      <th className="text-left p-2 font-semibold text-sm">Cartão SUS</th>
+                      <th className="text-left p-2 font-semibold text-sm">CNS / CPF</th>
                       <th className="text-left p-2 font-semibold text-sm">Nascimento</th>
                       <th className="text-left p-2 font-semibold text-sm">Idade</th>
                       <th className="text-left p-2 font-semibold text-sm">UBS</th>

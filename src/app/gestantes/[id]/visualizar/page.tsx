@@ -93,7 +93,7 @@ export default function VisualizarGestantePage() {
         </CardHeader>
         <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <InfoItem label="Nome" value={gestante.nome} />
-          <InfoItem label="Cartão SUS" value={formatCartaoSus(gestante.cartaoSus || "")} />
+          <InfoItem label="CNS ou CPF" value={formatCartaoSus(gestante.cartaoSus || "")} />
           <InfoItem label="Data de Nascimento" value={gestante.dataNascimento ? formatDate(gestante.dataNascimento) : "-"} />
           <InfoItem label="Telefone" value={gestante.telefone ? formatTelefone(gestante.telefone) : "-"} />
           <InfoItem label="DUM" value={formatDate(gestante.dum)} />

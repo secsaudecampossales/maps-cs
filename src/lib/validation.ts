@@ -31,16 +31,16 @@ export function validateNome(nome: unknown): { valid: boolean; value?: string; e
 }
 
 /**
- * Validação de Cartão Nacional de Saúde (CNS / Cartão SUS)
- * Formato padrão nacional do DATASUS: 15 dígitos numéricos.
+ * Validação de Cartão Nacional de Saúde (CNS / Cartão SUS) ou CPF
+ * CNS: 15 dígitos numéricos | CPF: 11 dígitos numéricos.
  */
 export function validateCartaoSus(cartaoSus: unknown): { valid: boolean; value?: string; error?: string } {
   if (!cartaoSus) {
-    return { valid: false, error: "Cartão do SUS é obrigatório." }
+    return { valid: false, error: "CNS ou CPF é obrigatório." }
   }
   const digits = String(cartaoSus).replace(/\D/g, "")
-  if (digits.length !== 15) {
-    return { valid: false, error: "Cartão do SUS inválido. Deve conter exatamente 15 dígitos numéricos." }
+  if (digits.length !== 11 && digits.length !== 15) {
+    return { valid: false, error: "CNS ou CPF inválido. Informe 15 dígitos (CNS) ou 11 dígitos (CPF)." }
   }
   return { valid: true, value: digits }
 }

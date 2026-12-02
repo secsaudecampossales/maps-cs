@@ -195,6 +195,11 @@ export default function EditarGestantePage() {
       return
     }
 
+    if (cartaoSus.length !== 11 && cartaoSus.length !== 15) {
+      alert("CNS ou CPF inválido. Informe 15 dígitos (CNS) ou 11 dígitos (CPF).")
+      return
+    }
+
     if (isAdmin && !formData.ubsId) {
       alert("Por favor, selecione a UBS.")
       return
@@ -328,17 +333,17 @@ export default function EditarGestantePage() {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="cartaoSus">Cartão do SUS *</Label>
+              <Label htmlFor="cartaoSus">CNS ou CPF *</Label>
               <Input
                 id="cartaoSus"
                 value={formData.cartaoSus}
                 onChange={handleCartaoSusChange}
-                placeholder="Digite o número do cartão do SUS"
+                placeholder="Digite o CNS (15 dígitos) ou CPF (11 dígitos)"
                 required
                 maxLength={18}
               />
               <p className="text-xs text-muted-foreground">
-                Número do cartão do SUS (obrigatório e único)
+                Número do CNS (15 dígitos) ou CPF (11 dígitos) — obrigatório e único
               </p>
             </div>
 
